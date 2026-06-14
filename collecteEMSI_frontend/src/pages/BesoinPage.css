@@ -1,0 +1,223 @@
+/* --- Variables & Conteneur --- */
+:root {
+    --besoin-primary: #10b981;
+    --besoin-bg: #f8fafc;
+    --besoin-text-dark: #1e293b;
+    --besoin-text-light: #64748b;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.besoin-container {
+    min-height: 100vh;
+    background-color: var(--besoin-bg);
+    padding-bottom: 3rem;
+}
+
+.besoin-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* --- En-tête --- */
+.besoin-header {
+    margin-bottom: 2.5rem;
+    border-left: 6px solid var(--besoin-primary);
+    padding-left: 20px;
+}
+
+.besoin-title {
+    font-size: 2.25rem;
+    color: var(--besoin-text-dark);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.besoin-subtitle {
+    color: var(--besoin-text-light);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+/* --- Carte du Formulaire --- */
+.besoin-form-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    margin-bottom: 3.5rem;
+}
+
+.besoin-form-card h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--besoin-text-dark);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Grille du Formulaire --- */
+.besoin-grid-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.besoin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.besoin-field label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.besoin-input {
+    padding: 12px 16px;
+    border: 2px solid #f1f5f9;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.besoin-input:focus {
+    outline: none;
+    border-color: var(--besoin-primary);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+/* --- Bouton d'enregistrement --- */
+.btn-submit-besoin {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.btn-submit-besoin:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* --- Liste des Items --- */
+.section-subtitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--besoin-text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.besoin-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.besoin-item-card {
+    background: white;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f1f5f9;
+    transition: var(--transition);
+}
+
+.besoin-item-card:hover {
+    transform: translateX(8px);
+    border-color: #d1fae5;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+}
+
+.besoin-main-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--besoin-text-dark);
+}
+
+.besoin-details, .besoin-date {
+    margin: 4px 0;
+    font-size: 0.95rem;
+    color: var(--besoin-text-light);
+}
+
+/* --- Badges & Actions --- */
+.besoin-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.badge-urgence {
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.urgence-haute { background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; }
+.urgence-basse { background: #f0fdf4; color: #16a34a; border: 1px solid #dcfce7; }
+
+.btn-delete-besoin {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.btn-delete-besoin:hover {
+    color: #ef4444;
+    transform: scale(1.2);
+}
+
+/* --- États Vides --- */
+.empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: white;
+    border-radius: 1.5rem;
+    border: 2px dashed #e2e8f0;
+    color: var(--besoin-text-light);
+    font-weight: 500;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .besoin-grid-form {
+        grid-template-columns: 1fr;
+    }
+    .besoin-item-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    .besoin-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

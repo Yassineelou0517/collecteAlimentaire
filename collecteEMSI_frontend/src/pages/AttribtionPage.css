@@ -1,0 +1,181 @@
+/* --- Variables Spécifiques --- */
+:root {
+    --attr-primary: #059669;
+    --attr-ai: #7c3aed; /* Violet pour le côté IA/Automatique */
+    --attr-bg: #f8fafc;
+    --attr-card: #ffffff;
+}
+
+/* --- Container & Layout --- */
+.attr-container {
+    min-height: 100vh;
+    background-color: var(--attr-bg);
+}
+
+.attr-content {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+}
+
+/* --- En-tête --- */
+.attr-title {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--attr-primary);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* --- Formulaire d'Attribution --- */
+.attr-form-card {
+    background: var(--attr-card);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 2.5rem;
+}
+
+.attr-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.attr-form-header h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* --- Bouton IA --- */
+.btn-ai {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(124, 58, 237, 0.3);
+}
+
+.btn-ai:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.4);
+    filter: brightness(1.1);
+}
+
+/* --- Inputs & Selects --- */
+.attr-grid-form {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .attr-grid-form { grid-template-columns: repeat(3, 1fr); }
+}
+
+.attr-field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.attr-input {
+    width: 100%;
+    background-color: #f1f5f9;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #1e293b;
+    transition: all 0.2s;
+}
+
+.attr-input:focus {
+    background-color: white;
+    border-color: var(--attr-primary);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+}
+
+.btn-submit-attr {
+    grid-column: span 1;
+    background-color: var(--attr-primary);
+    color: white;
+    font-weight: 700;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+}
+
+@media (min-width: 768px) {
+    .btn-submit-attr { grid-column: span 3; }
+}
+
+.btn-submit-attr:hover {
+    background-color: #047857;
+}
+
+/* --- Liste des Attributions --- */
+.attr-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.attr-item-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s;
+}
+
+.attr-item-card:hover {
+    transform: translateX(5px);
+    border-color: #e2e8f0;
+}
+
+.attr-info h3 {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 0.25rem;
+}
+
+.attr-info p {
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.attr-date {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.5rem;
+}
+
+.badge-attr-priority {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    text-transform: uppercase;
+}

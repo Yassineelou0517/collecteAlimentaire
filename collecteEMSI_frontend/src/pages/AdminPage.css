@@ -1,0 +1,245 @@
+:root {
+    --primary-green: #27ae60;
+    --primary-dark: #219150;
+    --warning-orange: #f39c12;
+    --danger-red: #e74c3c;
+    --bg-gray: #f8fafc;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.admin-container {
+    background-color: var(--bg-gray);
+    min-height: 100vh;
+    padding-bottom: 3rem;
+}
+
+.admin-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.admin-title {
+    color: var(--text-dark);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+/* --- Grille de Statistiques --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover { transform: translateY(-5px); }
+
+.stat-card span { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; }
+
+.stat-card strong { font-size: 1.6rem; color: var(--primary-green); }
+
+/* --- Navigation par Onglets --- */
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: -1px;
+}
+
+.admin-tabs button {
+    padding: 1rem 1.5rem;
+    border: none;
+    background: #e2e8f0;
+    color: var(--text-light);
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.admin-tabs button.active {
+    background: var(--white);
+    color: var(--primary-green);
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+}
+
+/* --- Carte Principale --- */
+.admin-card {
+    background: var(--white);
+    border-radius: 0 12px 12px 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* --- Barre de Filtres --- */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-filter {
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text-light);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-filter.active {
+    background: var(--primary-green);
+    color: white;
+    border-color: var(--primary-green);
+}
+
+/* --- Styles de Table --- */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 1.2rem 1rem;
+    background: #f1f5f9;
+    color: var(--text-light);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.admin-table td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.95rem;
+}
+
+/* --- Badges de Statut --- */
+[class^="badge-"] {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.badge-VALIDE, .badge-rattache { background: #dcfce7; color: #15803d; }
+.badge-EN_ATTENTE { background: #fef9c3; color: #854d0e; }
+.badge-SUSPENDU { background: #ffedd5; color: #9a3412; }
+.badge-REFUSE, .badge-non-rattache { background: #fee2e2; color: #b91c1c; }
+
+/* --- Boutons d'Action --- */
+.flex.gap-1 { display: flex; gap: 8px; align-items: center; }
+
+.btn-v, .btn-s, .btn-r {
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+    transition: 0.2s;
+    min-width: 80px;
+}
+
+.btn-v { background: var(--primary-green); }
+.btn-s { background: var(--warning-orange); }
+.btn-r { background: var(--danger-red); }
+
+.btn-v:hover, .btn-s:hover, .btn-r:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+/* --- Formulaires & Selects --- */
+.select-admin {
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    background: var(--bg-gray);
+    min-width: 200px;
+}
+
+.select-admin:focus { border-color: var(--primary-green); }
+
+.empty-state {
+    padding: 3rem;
+    border: 2px dashed var(--border);
+    text-align: center;
+    color: var(--text-light);
+    border-radius: 12px;
+    font-style: italic;
+}
+/* ── Suivi Flux — tables enrichies ── */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    table-layout: auto;
+}
+
+.admin-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 14px;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #0f172a;
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #f8fafc; }
+
+.logistique-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.log-section {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.log-section h3 {
+    margin: 0;
+    padding: 16px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}

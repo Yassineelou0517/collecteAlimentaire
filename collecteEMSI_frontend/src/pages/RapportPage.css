@@ -1,0 +1,196 @@
+/* Variables de couleurs pour rester cohérent avec AdminPage.css */
+:root {
+    --primary-green: #27ae60;
+    --primary-dark: #219150;
+    --bg-gray: #f8fafc;
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+    --border: #e2e8f0;
+}
+
+.report-container {
+    background-color: var(--bg-gray);
+    min-height: 100vh;
+}
+
+.report-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1rem;
+}
+
+.report-header {
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.report-title {
+    color: var(--text-dark);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.report-subtitle {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+/* --- Formulaire de Génération --- */
+.report-form-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-bottom: 3rem;
+}
+
+.report-form-card h2 {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--bg-gray);
+    padding-bottom: 0.5rem;
+}
+
+.report-grid-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    align-items: flex-end;
+}
+
+.report-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.report-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.report-input, .report-select {
+    padding: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.report-input:focus, .report-select:focus {
+    border-color: var(--primary-green);
+}
+
+.btn-generate-report {
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    height: 45px;
+}
+
+.btn-generate-report:hover {
+    background-color: var(--primary-dark);
+}
+
+/* --- Historique des Rapports --- */
+.report-history {
+    margin-top: 2rem;
+}
+
+.section-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.report-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.report-item-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.report-item-card:hover {
+    transform: translateX(5px);
+    border-left: 4px solid var(--primary-green);
+}
+
+.report-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.report-info h3 {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.report-dates {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 0.3rem;
+}
+
+/* Badges de format */
+.badge-format {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.format-pdf { background: #fee2e2; color: #b91c1c; }
+.format-excel { background: #dcfce7; color: #15803d; }
+
+/* Aperçu du contenu */
+.report-preview {
+    background: #f1f5f9;
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+.preview-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.preview-content {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    color: #334155;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 0;
+}
+
+/* États vides/chargement */
+.loading-state, .empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: var(--white);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    color: var(--text-light);
+    font-style: italic;
+}

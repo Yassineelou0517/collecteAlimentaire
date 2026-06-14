@@ -1,0 +1,152 @@
+/* --- Variables de Thème --- */
+:root {
+    --reg-primary: #059669;
+    --reg-bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #d1fae5 100%);
+    --reg-card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Container Principal --- */
+.register-page {
+    min-height: 100vh;
+    background: var(--reg-bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.register-card {
+    background: white;
+    width: 100%;
+    max-width: 32rem; /* max-w-lg */
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--reg-card-shadow);
+}
+
+/* --- En-tête --- */
+.register-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.register-logo {
+    font-size: 3.5rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.register-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--reg-primary);
+    letter-spacing: -0.025em;
+}
+
+.register-subtitle {
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* --- Formulaire --- */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 480px) {
+    .form-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.register-input, .register-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+    transition: all 0.2s ease;
+}
+
+.register-input:focus, .register-select:focus {
+    outline: none;
+    background: white;
+    border-color: var(--reg-primary);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+}
+
+/* --- Sections Spécifiques (Animation) --- */
+.role-specific-section {
+    padding: 1.25rem;
+    background-color: #f0fdf4;
+    border-radius: 1rem;
+    border: 1px dashed #bbf7d0;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Bouton --- */
+.btn-register {
+    width: 100%;
+    background-color: var(--reg-primary);
+    color: white;
+    font-weight: 700;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-register:hover:not(:disabled) {
+    background-color: #047857;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.3);
+}
+
+.btn-register:disabled {
+    opacity: 0.6;
+}
+
+/* --- Footer --- */
+.register-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.register-footer a {
+    color: var(--reg-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-footer a:hover {
+    text-decoration: underline;
+}

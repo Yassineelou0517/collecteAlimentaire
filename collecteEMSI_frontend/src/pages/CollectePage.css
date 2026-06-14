@@ -1,0 +1,93 @@
+.collecte-container { min-height: 100vh; background: #f8fafc; }
+.collecte-content { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+.collecte-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+}
+.collecte-header h1 { font-size: 1.6rem; font-weight: 700; color: #1e293b; margin: 0 0 4px; }
+.collecte-header p { color: #64748b; margin: 0; font-size: 14px; }
+
+.refresh-indicator {
+    display: flex; align-items: center; gap: 8px; font-size: 13px; color: #64748b;
+    background: #fff; padding: 8px 14px; border-radius: 8px; border: 1px solid #e2e8f0; flex-wrap: wrap;
+}
+.refresh-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+    animation: blink 2s infinite; flex-shrink: 0;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.last-refresh { color: #94a3b8; font-size: 12px; }
+.btn-refresh-manual {
+    background: none; border: none; cursor: pointer; font-size: 16px;
+    padding: 2px; border-radius: 4px; transition: transform 0.2s;
+}
+.btn-refresh-manual:hover { transform: rotate(90deg); }
+
+.missions-stats { display: flex; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap; }
+.stat-pill {
+    padding: 6px 14px; border-radius: 20px; font-size: 13px;
+    background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;
+}
+.stat-pill span { font-weight: 700; margin-right: 3px; }
+.stat-pill.active { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.stat-pill.done   { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+
+.geo-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.btn-geo-share {
+    padding: 8px 16px; border-radius: 8px; border: 1px solid #38bdf8;
+    background: #f0f9ff; color: #0369a1; font-size: 13px; cursor: pointer; font-weight: 500;
+    transition: background 0.2s;
+}
+.btn-geo-share:hover { background: #e0f2fe; }
+.geo-status-text { font-size: 13px; color: #64748b; }
+
+.collecte-stack { display: flex; flex-direction: column; gap: 1rem; }
+.collecte-card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 1.25rem; transition: box-shadow 0.2s;
+}
+.collecte-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.collecte-card.statut-EN_COURS { border-left: 4px solid #3b82f6; }
+.collecte-card.statut-TERMINEE { border-left: 4px solid #10b981; opacity: 0.85; }
+
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.card-top h3 { font-size: 15px; font-weight: 600; color: #1e293b; margin: 0; }
+.badge-statut { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+.card-details p { font-size: 13px; color: #475569; margin: 4px 0; }
+
+.progress-track {
+    display: flex; align-items: center; margin: 1rem 0; position: relative;
+}
+.progress-track::before {
+    content: ''; position: absolute; top: 8px; left: 0; right: 0;
+    height: 2px; background: #e2e8f0; z-index: 0;
+}
+.progress-step {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    gap: 4px; position: relative; z-index: 1;
+}
+.step-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #e2e8f0; border: 2px solid #fff; transition: background 0.3s;
+}
+.progress-step.active .step-dot { background: #3b82f6; }
+.progress-step span { font-size: 11px; }
+
+.actions { display: flex; gap: 8px; margin-top: 0.75rem; }
+.btn-start, .btn-finish {
+    padding: 8px 18px; border-radius: 8px; border: none;
+    font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+}
+.btn-start  { background: #3b82f6; color: #fff; }
+.btn-finish { background: #10b981; color: #fff; }
+.btn-start:hover, .btn-finish:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.loading-state { text-align: center; padding: 3rem; color: #64748b; }
+.spinner {
+    width: 32px; height: 32px; border: 3px solid #e2e8f0; border-top-color: #3b82f6;
+    border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-state { text-align: center; padding: 3rem; color: #64748b; }
+.empty-state small { display: block; margin-top: 8px; font-size: 13px; color: #94a3b8; }

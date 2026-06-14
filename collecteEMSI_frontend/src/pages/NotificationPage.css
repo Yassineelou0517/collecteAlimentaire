@@ -1,0 +1,148 @@
+/* --- Variables --- */
+:root {
+    --notif-primary: #059669;
+    --notif-unread-bg: #f0fdf4;
+    --notif-read-bg: #ffffff;
+    --notif-border-unread: #10b981;
+    --notif-border-read: #e2e8f0;
+}
+
+/* --- Container --- */
+.notif-container {
+    min-height: 100vh;
+    background-color: #f8fafc; /* Slate 50 */
+    padding-bottom: 4rem;
+}
+
+.notif-content {
+    max-width: 48rem; /* max-w-3xl */
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+}
+
+/* --- Header Section --- */
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.notif-title {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--notif-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.notif-counter {
+    font-size: 0.75rem;
+    background-color: #ef4444;
+    color: white;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-weight: 800;
+    box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
+}
+
+.btn-mark-all {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--notif-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-mark-all:hover {
+    color: #047857;
+    text-decoration: underline;
+}
+
+/* --- List & Cards --- */
+.notif-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.notif-card {
+    background-color: var(--notif-read-bg);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border: 1px solid var(--notif-border-read);
+    border-left-width: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.notif-card.unread {
+    background-color: var(--notif-unread-bg);
+    border-left-color: var(--notif-border-unread);
+    border-color: #d1fae5;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+}
+
+.notif-card.read {
+    border-left-color: #cbd5e1;
+    opacity: 0.85;
+}
+
+.notif-message {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+.unread .notif-message {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.read .notif-message {
+    color: #64748b;
+    font-weight: 400;
+}
+
+.notif-meta {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+}
+
+.notif-type-tag {
+    background: #f1f5f9;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+/* --- Actions --- */
+.btn-read-single {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--notif-primary);
+    background: #ffffff;
+    border: 1px solid #d1fae5;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+.btn-read-single:hover {
+    background-color: var(--notif-primary);
+    color: white;
+}

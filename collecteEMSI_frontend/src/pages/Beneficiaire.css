@@ -1,0 +1,218 @@
+/* --- Variables de Thème --- */
+:root {
+    --bene-primary: #10b981; /* Emerald 500 */
+    --bene-primary-dark: #059669;
+    --bene-bg: #f8fafc; /* Slate 50 */
+    --bene-text-dark: #0f172a;
+    --bene-text-muted: #64748b;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Structure globale --- */
+.bene-container {
+    min-height: 100vh;
+    background-color: var(--bene-bg);
+    padding-bottom: 3rem;
+}
+
+.bene-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* --- En-tête --- */
+.bene-header {
+    margin-bottom: 2.5rem;
+    border-left: 6px solid var(--bene-primary);
+    padding-left: 20px;
+}
+
+.bene-title {
+    font-size: 2.25rem;
+    font-weight: 900;
+    color: var(--bene-text-dark);
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+}
+
+.bene-subtitle {
+    color: var(--bene-text-muted);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* --- Liste des aides (Stack) --- */
+.bene-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* --- Carte d'aide --- */
+.bene-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.75rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    transition: var(--transition);
+}
+
+.bene-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Informations --- */
+.bene-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--bene-text-dark);
+}
+
+.bene-qty, .bene-date {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: var(--bene-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- Actions & Statuts --- */
+.bene-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+/* --- Badges (Capsules) --- */
+.badge-status {
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-confirmed {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+/* --- Bouton de confirmation --- */
+.btn-confirm-receipt {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.btn-confirm-receipt:hover {
+    background: var(--bene-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* --- États vides/chargement --- */
+.loading-state, .empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: white;
+    border-radius: 1.5rem;
+    border: 2px dashed #e2e8f0;
+    color: var(--bene-text-muted);
+    font-weight: 600;
+}
+
+/* --- Responsive Mobile --- */
+@media (max-width: 640px) {
+    .bene-content {
+        padding: 1.5rem;
+    }
+    .bene-title {
+        font-size: 1.75rem;
+    }
+    .bene-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    .bene-actions {
+        align-items: flex-start;
+        width: 100%;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 1.25rem;
+    }
+    .btn-confirm-receipt {
+        width: 100%;
+    }
+}
+/* ── Statuts bénéficiaire ── */
+.statut-preparee {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.statut-en_cours {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.statut-livree {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 700;
+}
+
+.statut-confirmee {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* ── Message d'attente (PREPAREE) ── */
+.waiting-msg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #92400e;
+    font-size: 0.9rem;
+}
+
+.waiting-msg span {
+    font-size: 1.4rem;
+}
+
+.waiting-msg p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.waiting-msg small {
+    font-weight: 400;
+    color: #b45309;
+}

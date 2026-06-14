@@ -1,0 +1,179 @@
+:root {
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --primary-green: #27ae60;
+    --text-dark: #2d3436;
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modern-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 0 40px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.nav-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ✅ Nouveau style pour le Logo Image */
+.nav-logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-img {
+    height: 45px; /* Taille optimale pour le SVG */
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover .logo-img {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+}
+
+.logo-text span {
+    color: var(--primary-green);
+}
+
+/* Menu Central */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 6px;
+    border-radius: 50px;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: #636e72;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.menu-link:hover {
+    color: var(--text-dark);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.menu-link.active {
+    background: white;
+    color: var(--primary-green);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Actions à droite */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-btn {
+    position: relative;
+    text-decoration: none;
+    font-size: 1.3rem;
+    padding: 8px;
+    border-radius: 12px;
+    transition: background 0.2s;
+}
+
+.icon-btn:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+.notif-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    background: #ff7675;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+/* Profil Pill */
+.user-profile-pill {
+    display: flex;
+    align-items: center;
+    background: #2d3436;
+    padding: 5px;
+    border-radius: 50px;
+    gap: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.profile-info {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+}
+
+.avatar-mini {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.user-name {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.logout-trigger {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.logout-trigger:hover {
+    background: #ff7675;
+}
+
+@media (max-width: 900px) {
+    .nav-menu { display: none; }
+}

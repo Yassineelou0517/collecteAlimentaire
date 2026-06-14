@@ -1,0 +1,165 @@
+/* --- Variables de Profil --- */
+:root {
+    --profile-primary: #059669;
+    --profile-bg: #f8fafc;
+    --profile-border: #e2e8f0;
+}
+
+/* --- Container --- */
+.profile-container {
+    min-height: 100vh;
+    background-color: var(--profile-bg);
+    padding-bottom: 4rem;
+}
+
+.profile-content {
+    max-width: 42rem; /* max-w-2xl */
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+}
+
+/* --- En-tête --- */
+.profile-title {
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--profile-primary);
+    margin-bottom: 2rem;
+}
+
+/* --- Carte Principale --- */
+.profile-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--profile-border);
+}
+
+/* --- Header de la Carte --- */
+.profile-info-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.profile-avatar {
+    width: 5rem;
+    height: 5rem;
+    background-color: #ecfdf5;
+    color: var(--profile-primary);
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    border: 2px solid #d1fae5;
+}
+
+.profile-user-meta h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.profile-role-tag {
+    font-size: 0.875rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+
+.badge-statut-profile {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.5rem;
+}
+
+.profile-valide { background: #ecfdf5; color: #059669; }
+.profile-attente { background: #fffbeb; color: #d97706; }
+
+/* --- Formulaire --- */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .profile-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.profile-field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.profile-input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+    transition: all 0.2s ease;
+}
+
+.profile-input:focus {
+    outline: none;
+    background-color: white;
+    border-color: var(--profile-primary);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+}
+
+/* --- Section Mot de Passe --- */
+.profile-password-section {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+}
+
+.section-subtitle {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 1.25rem;
+}
+
+/* --- Bouton --- */
+.btn-save-profile {
+    background-color: var(--profile-primary);
+    color: white;
+    font-weight: 700;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-save-profile:hover:not(:disabled) {
+    background-color: #047857;
+    transform: translateY(-1px);
+}
+
+.btn-save-profile:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

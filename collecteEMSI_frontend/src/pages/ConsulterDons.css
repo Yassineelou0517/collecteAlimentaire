@@ -1,0 +1,368 @@
+/* --- Variables de Thème --- */
+:root {
+    --cons-primary: #10b981; /* Vert SolidarLink */
+    --cons-bg: #f8fafc; /* Fond Slate doux */
+    --cons-border: #e2e8f0;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Conteneur principal --- */
+.consult-container {
+    min-height: 100vh;
+    background-color: var(--cons-bg);
+}
+
+.consult-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* --- En-tête --- */
+.consult-header {
+    margin-bottom: 2.5rem;
+    border-left: 6px solid var(--cons-primary);
+    padding-left: 20px;
+}
+
+.consult-title {
+    font-size: 2.25rem;
+    color: #0f172a;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.consult-subtitle {
+    color: #64748b;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+/* --- Barre de Filtres --- */
+.filter-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.btn-filter {
+    padding: 10px 22px;
+    border-radius: 99px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-filter:hover {
+    border-color: var(--cons-primary);
+    color: var(--cons-primary);
+    transform: translateY(-1px);
+}
+
+.btn-filter.active {
+    background: var(--cons-primary);
+    color: white;
+    border-color: var(--cons-primary);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.25);
+}
+
+/* --- Grille des Dons --- */
+.dons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Carte de Don --- */
+.don-card {
+    background: white;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    border: 1px solid var(--cons-border);
+}
+
+.don-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    border-color: #d1fae5;
+}
+
+/* --- Image et Placeholder --- */
+.don-image-box, .don-image-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #f1f5f9;
+}
+
+.don-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.don-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+}
+
+/* --- Corps de la Carte --- */
+.don-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.don-type {
+    font-size: 1.35rem;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.don-meta {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.don-meta strong {
+    color: #0f172a;
+}
+
+.don-expiry {
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 5px;
+}
+
+/* --- Footer de la Carte --- */
+.don-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* --- Badges de Statut (Capsules) --- */
+.badge-statut {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.statut-publie { background: #dcfce7; color: #166534; }
+.statut-planifie { background: #e0f2fe; color: #0369a1; }
+.statut-collecte { background: #fef3c7; color: #854d0e; }
+.statut-distribue { background: #f1f5f9; color: #475569; }
+
+/* --- États vides / Chargement --- */
+.loading-container, .empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: white;
+    border-radius: 1.5rem;
+    color: #94a3b8;
+    font-weight: 600;
+    border: 2px dashed #e2e8f0;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f1f5f9;
+    border-top: 4px solid var(--cons-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Mobile --- */
+@media (max-width: 640px) {
+    .consult-title { font-size: 1.8rem; }
+    .dons-grid { grid-template-columns: 1fr; }
+    .btn-filter { width: 100%; text-align: center; }
+}
+/* ── Bouton Planifier ── */
+.btn-planifier {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.btn-planifier:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.badge-planifie {
+    background: #d1fae5;
+    color: #065f46;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+    display: inline-block;
+}
+
+/* ── Modal Planification ── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-planif-content {
+    background: white;
+    border-radius: 18px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+    from { transform: scale(0.94); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.modal-planif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.modal-planif-header h2 { margin: 0; font-size: 1.2rem; color: #0f172a; }
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #94a3b8;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+.modal-close-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+.modal-planif-recap {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 1.2rem;
+    font-size: 0.92rem;
+    color: #0369a1;
+}
+.modal-planif-recap p { margin: 4px 0; }
+
+.modal-planif-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.modal-planif-form { display: flex; flex-direction: column; gap: 1rem; }
+
+.modal-field { display: flex; flex-direction: column; gap: 6px; }
+
+.modal-field label {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.modal-input, .modal-textarea {
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #f8fafc;
+    color: #0f172a;
+    transition: border-color 0.2s;
+}
+.modal-input:focus, .modal-textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+}
+.modal-textarea { resize: vertical; }
+
+.modal-planif-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 4px;
+}
+
+.btn-modal-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-modal-cancel:hover { background: #e2e8f0; }
+
+.btn-modal-confirm {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-modal-confirm:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(59,130,246,0.3); }
+.btn-modal-confirm:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
